@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FFFCF5;
+  --color-cream-dark: #FFF5E1;
+  --color-gold: #E8C86D;
+  --color-gold-dark: #D4A843;
+  --color-brown: #2D1810;
+  --color-brown-light: #5C3D2E;
+  --color-brown-muted: #8B6F5E;
+  --color-warm-gray: #F5EDE3;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-brown);
+  font-family: var(--font-sans);
+}
