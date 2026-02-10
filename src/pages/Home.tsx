@@ -1,15 +1,41 @@
+import PlatformStats from "../components/PlatformStats";
+
 const steps = [
-  { num: '1', title: 'Join a League', desc: 'Create or join a league with friends, family, or coworkers.' },
-  { num: '2', title: 'Draft Your Stocks', desc: 'Take turns picking real stocks in a snake-style draft.' },
-  { num: '3', title: 'Race to the Top', desc: 'Track real market performance and compete for the best returns.' },
-]
+  {
+    num: "1",
+    title: "Join a League",
+    desc: "Create or join a league with friends, family, or coworkers.",
+  },
+  {
+    num: "2",
+    title: "Draft Your Stocks",
+    desc: "Take turns picking real stocks in a snake-style draft.",
+  },
+  {
+    num: "3",
+    title: "Race to the Top",
+    desc: "Track real market performance and compete for the best returns.",
+  },
+];
 
 const features = [
-  { title: 'Real Market Data', desc: 'Portfolios track actual stock market performance in real-time.' },
-  { title: 'Snake Drafts', desc: 'Fair, exciting drafts just like fantasy sports — pick order reverses each round.' },
-  { title: 'Leagues & Friends', desc: 'Compete head-to-head with friends in private leagues.' },
-  { title: 'No Real Money', desc: 'All the thrill of the market, none of the financial risk.' },
-]
+  {
+    title: "Real Market Data",
+    desc: "Portfolios track actual stock market performance in real-time.",
+  },
+  {
+    title: "Snake Drafts",
+    desc: "Fair, exciting drafts just like fantasy sports — pick order reverses each round.",
+  },
+  {
+    title: "Leagues & Friends",
+    desc: "Compete head-to-head with friends in private leagues.",
+  },
+  {
+    title: "No Real Money",
+    desc: "All the thrill of the market, none of the financial risk.",
+  },
+];
 
 export default function Home() {
   return (
@@ -20,11 +46,14 @@ export default function Home() {
           Fantasy Stock Market
         </span>
         <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight mb-6">
-          Draft Stocks.<br />Race Your Friends.
+          Draft Stocks.
+          <br />
+          Race Your Friends.
         </h1>
         <p className="text-lg sm:text-xl text-brown-muted max-w-2xl mx-auto mb-10">
-          StockRacer is the fantasy stock market drafting game. Build a portfolio through a live draft,
-          then compete to see who picks the best-performing stocks.
+          StockRacer is the fantasy stock market drafting game. Build a
+          portfolio through a live draft, then compete to see who picks the
+          best-performing stocks.
         </p>
         <a
           href="https://apps.apple.com/app/stockracer"
@@ -34,9 +63,13 @@ export default function Home() {
         </a>
       </section>
 
+      <PlatformStats />
+
       {/* How It Works */}
       <section className="max-w-4xl mx-auto px-6 py-16">
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-center mb-12">How It Works</h2>
+        <h2 className="text-2xl sm:text-3xl font-extrabold text-center mb-12">
+          How It Works
+        </h2>
         <div className="grid sm:grid-cols-3 gap-6">
           {steps.map((step) => (
             <div
@@ -56,7 +89,9 @@ export default function Home() {
       {/* Features */}
       <section className="bg-warm-gray">
         <div className="max-w-4xl mx-auto px-6 py-16">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-center mb-12">Why StockRacer?</h2>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-center mb-12">
+            Why StockRacer?
+          </h2>
           <div className="grid sm:grid-cols-2 gap-6">
             {features.map((f) => (
               <div
@@ -73,7 +108,9 @@ export default function Home() {
 
       {/* CTA */}
       <section className="max-w-4xl mx-auto px-6 py-20 text-center">
-        <h2 className="text-2xl sm:text-3xl font-extrabold mb-4">Ready to Race?</h2>
+        <h2 className="text-2xl sm:text-3xl font-extrabold mb-4">
+          Ready to Race?
+        </h2>
         <p className="text-brown-muted mb-8 max-w-lg mx-auto">
           Download StockRacer and start your first draft today.
         </p>
@@ -85,5 +122,5 @@ export default function Home() {
         </a>
       </section>
     </>
-  )
+  );
 }
