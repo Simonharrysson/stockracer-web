@@ -80,10 +80,10 @@ export default function PlatformStats() {
 
       <div className="max-w-6xl mx-auto px-6 relative z-10">
         <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tighter text-white mb-4">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tighter text-white mb-4 max-w-full break-words">
             NUMBERS DON'T LIE.
           </h2>
-          <p className="text-gold text-lg sm:text-xl font-medium tracking-wide uppercase">
+          <p className="text-gold text-lg sm:text-xl font-medium tracking-wide uppercase max-w-full break-words">
             Risk Free. Real Stocks. Real Competition.
           </p>
         </div>

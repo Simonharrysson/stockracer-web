@@ -14,14 +14,14 @@ export default function Layout() {
   return (
     <div className="min-h-screen flex flex-col">
       <header className="border-b border-brown/10">
-        <nav className="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
+        <nav className="max-w-4xl mx-auto px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
           <Link
             to="/"
             className="text-xl font-extrabold tracking-tight text-brown"
           >
             StockRacer
           </Link>
-          <ul className="flex gap-1">
+          <ul className="flex flex-wrap justify-center gap-1">
             {navLinks.map(({ to, label }) => (
               <li key={to}>
                 <Link
