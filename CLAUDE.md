@@ -22,6 +22,7 @@ Marketing and legal website for StockRacer (stockracer.app) — a fantasy stock 
 ## Pages
 - `/` — Landing page (hero, how it works, features, CTA)
 - `/stocks` — Live stock prices table (Supabase query)
+- `/insights` — Draft analytics (most picked stocks, sector breakdown via Supabase RPC)
 - `/privacy` — Privacy Policy
 - `/terms` — Terms of Service
 - `/support` — Support, account deletion, FAQ

@@ -3,6 +3,7 @@ import { Link, Outlet, useLocation } from "react-router-dom";
 const navLinks = [
   { to: "/", label: "Home" },
   { to: "/stocks", label: "Stocks" },
+  { to: "/insights", label: "Insights" },
   { to: "/support", label: "Support" },
   { to: "/privacy", label: "Privacy" },
   { to: "/terms", label: "Terms" },
