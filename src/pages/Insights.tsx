@@ -1,12 +1,4 @@
 import { useEffect, useState } from "react";
-import {
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  Tooltip,
-  ResponsiveContainer,
-} from "recharts";
 import { supabase } from "../lib/supabase";
 
 interface Pick {
@@ -17,6 +9,14 @@ interface Pick {
   current_price: number;
   day_change_pct: number | null;
   pick_count: number;
+}
+
+interface Category {
+  id: string;
+  name: string;
+  icon: string;
+  symbols: string[];
+  priority: number;
 }
 
 interface Player {
@@ -36,32 +36,52 @@ function formatPnl(n: number) {
 
 export default function Insights() {
   const [picks, setPicks] = useState<Pick[]>([]);
+  const [categories, setCategories] = useState<Category[]>([]);
   const [players, setPlayers] = useState<Player[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     async function fetchData() {
-      const [picksRes, playersRes] = await Promise.all([
+      const [picksRes, playersRes, categoriesRes] = await Promise.all([
         supabase.rpc("get_popular_picks"),
         supabase.rpc("get_global_rankings"),
+        supabase
+          .from("asset_categories")
+          .select("id, name, icon, symbols, priority")
+          .eq("is_active", true)
+          .order("priority"),
       ]);
 
       if (picksRes.error) {
         setError(picksRes.error.message);
       } else if (playersRes.error) {
         setError(playersRes.error.message);
+      } else if (categoriesRes.error) {
+        setError(categoriesRes.error.message);
       } else {
         setPicks(picksRes.data ?? []);
         setPlayers(playersRes.data ?? []);
+        setCategories(categoriesRes.data ?? []);
       }
       setLoading(false);
     }
     fetchData();
   }, []);
 
-  const top10 = picks.slice(0, 10);
   const totalPicks = picks.reduce((sum, p) => sum + p.pick_count, 0);
+
+  // Build a lookup from symbol -> pick
+  const pickBySymbol = new Map(picks.map((p) => [p.symbol, p]));
+
+  // For each category, find picks in it, sorted by pick_count desc
+  const categoryPicks = categories.map((cat) => ({
+    category: cat,
+    ranked: cat.symbols
+      .map((sym) => pickBySymbol.get(sym))
+      .filter((p): p is Pick => p !== undefined)
+      .sort((a, b) => b.pick_count - a.pick_count),
+  }));
 
   return (
     <section className="max-w-6xl mx-auto px-6 py-12">
@@ -92,83 +112,59 @@ export default function Insights() {
 
       {!loading && !error && (
         <div className="space-y-12">
-          {/* Most Drafted Stocks */}
-          <div className="bg-white rounded-[18px] shadow-md shadow-brown/5 p-6">
-            <h2 className="text-xl font-bold mb-1">Most Drafted Stocks</h2>
-            <p className="text-brown-muted text-sm mb-6">
-              Top 10 most popular picks across all drafts
-            </p>
-
-            <div className="w-full h-72 sm:h-80">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart
-                  data={top10}
-                  layout="vertical"
-                  margin={{ top: 0, right: 20, bottom: 0, left: 0 }}
-                >
-                  <XAxis type="number" allowDecimals={false} hide />
-                  <YAxis
-                    type="category"
-                    dataKey="symbol"
-                    width={55}
-                    tick={{ fill: "#2D1810", fontSize: 13, fontWeight: 600 }}
-                    axisLine={false}
-                    tickLine={false}
-                  />
-                  <Tooltip
-                    contentStyle={{
-                      borderRadius: 12,
-                      border: "1px solid #E8C86D",
-                      boxShadow: "0 4px 12px rgba(45,24,16,0.08)",
-                    }}
-                    formatter={(value: number | undefined) => [
-                      `${value ?? 0} pick${value !== 1 ? "s" : ""}`,
-                      "Drafted",
-                    ]}
-                    cursor={{ fill: "rgba(232,200,109,0.1)" }}
-                  />
-                  <Bar
-                    dataKey="pick_count"
-                    fill="#E8C86D"
-                    radius={[0, 8, 8, 0]}
-                    barSize={24}
-                  />
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
-
-            {/* Ranked list */}
-            <div className="mt-6 space-y-2">
-              {top10.map((p, i) => (
+          {/* Top Picks per Category */}
+          <div>
+            <h2 className="text-xl font-bold mb-4">Top Picks per Category</h2>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {categoryPicks.map(({ category, ranked }) => (
                 <div
-                  key={p.symbol}
-                  className="flex items-center gap-3 px-4 py-2.5 rounded-xl hover:bg-cream-dark/50 transition-colors"
+                  key={category.id}
+                  className="bg-white rounded-[18px] shadow-md shadow-brown/5 p-5"
                 >
-                  <span className="text-sm font-bold text-brown-muted w-6 text-right">
-                    {i + 1}
-                  </span>
-                  {p.logo && (
-                    <img
-                      src={p.logo}
-                      alt=""
-                      className="w-7 h-7 rounded-full object-cover bg-warm-gray"
-                      onError={(e) => {
-                        (e.target as HTMLImageElement).style.display = "none";
-                      }}
-                    />
-                  )}
-                  <div className="flex-1 min-w-0">
-                    <span className="font-bold text-sm">{p.symbol}</span>
-                    <span className="text-brown-muted text-xs ml-2 truncate">
-                      {p.company_name}
+                  <div className="flex items-center justify-between mb-3">
+                    <h3 className="font-bold text-base flex items-center gap-2">
+                      <span>{category.icon}</span>
+                      {category.name}
+                    </h3>
+                    <span className="text-xs text-brown-muted tabular-nums">
+                      {ranked.reduce((s, p) => s + p.pick_count, 0)} picks
                     </span>
                   </div>
-                  <span className="text-xs text-brown-muted hidden sm:inline">
-                    {p.sector ?? "—"}
-                  </span>
-                  <span className="text-sm font-semibold text-brown-light tabular-nums">
-                    {p.pick_count} pick{p.pick_count !== 1 ? "s" : ""}
-                  </span>
+                  {ranked.length === 0 ? (
+                    <p className="text-xs text-brown-muted px-3 py-2">No picks yet</p>
+                  ) : (
+                    <div className="space-y-1.5">
+                      {ranked.slice(0, 5).map((p, i) => (
+                        <div
+                          key={p.symbol}
+                          className="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-cream-dark/50 transition-colors"
+                        >
+                          <span className="text-xs font-bold text-brown-muted w-4 text-right shrink-0">
+                            {i + 1}
+                          </span>
+                          {p.logo && (
+                            <img
+                              src={p.logo}
+                              alt=""
+                              className="w-6 h-6 rounded-full object-cover bg-warm-gray shrink-0"
+                              onError={(e) => {
+                                (e.target as HTMLImageElement).style.display = "none";
+                              }}
+                            />
+                          )}
+                          <div className="flex-1 min-w-0">
+                            <span className="font-bold text-sm">{p.symbol}</span>
+                            <span className="text-brown-muted text-xs ml-1.5 truncate">
+                              {p.company_name}
+                            </span>
+                          </div>
+                          <span className="text-xs font-semibold text-brown-light tabular-nums shrink-0">
+                            {p.pick_count} pick{p.pick_count !== 1 ? "s" : ""}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
