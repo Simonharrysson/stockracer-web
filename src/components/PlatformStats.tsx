@@ -5,6 +5,7 @@ interface Stats {
   games: number;
   users: number;
   stocks: number;
+  reactions: number;
 }
 
 // Simple easing hook
@@ -42,7 +43,7 @@ const useAnimatedValue = (value: number, duration: number = 1500) => {
 };
 
 export default function PlatformStats() {
-  const [stats, setStats] = useState<Stats>({ games: 0, users: 0, stocks: 0 });
+  const [stats, setStats] = useState<Stats>({ games: 0, users: 0, stocks: 0, reactions: 0 });
 
   useEffect(() => {
     async function fetchStats() {
@@ -51,11 +52,12 @@ export default function PlatformStats() {
           await supabase.rpc("get_platform_stats");
 
         if (!rpcError && rpcData) {
-          const d = rpcData as { games: number; users: number; stocks: number };
+          const d = rpcData as { games: number; users: number; stocks: number; reactions: number };
           setStats({
             games: d.games || 0,
             users: d.users || 0,
             stocks: d.stocks || 0,
+            reactions: d.reactions || 0,
           });
         }
       } catch (error) {
@@ -88,10 +90,11 @@ export default function PlatformStats() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-12 text-center">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-8 sm:gap-12 text-center">
           <StatItem label="Total Races" value={stats.games} suffix="+" />
           <StatItem label="Active Racers" value={stats.users} suffix="" />
           <StatItem label="Stocks Tracked" value={stats.stocks} suffix="" />
+          <StatItem label="Reactions" value={stats.reactions} suffix="" />
         </div>
       </div>
     </section>
