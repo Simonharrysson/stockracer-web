@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
+import { trackInsightsLoaded } from "../lib/analytics";
 
 interface Pick {
   symbol: string;
@@ -60,9 +61,14 @@ export default function Insights() {
       } else if (categoriesRes.error) {
         setError(categoriesRes.error.message);
       } else {
-        setPicks(picksRes.data ?? []);
+        const picks = picksRes.data ?? [];
+        setPicks(picks);
         setPlayers(playersRes.data ?? []);
         setCategories(categoriesRes.data ?? []);
+        trackInsightsLoaded(
+          picks.reduce((sum: number, p: Pick) => sum + p.pick_count, 0),
+          picks.length,
+        );
       }
       setLoading(false);
     }

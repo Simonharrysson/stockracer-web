@@ -1,4 +1,5 @@
 import PlatformStats from "../components/PlatformStats";
+import { trackAppStoreClick } from "../lib/analytics";
 
 const steps = [
   {
@@ -57,6 +58,7 @@ export default function Home() {
         </p>
         <a
           href="https://apps.apple.com/mt/app/stockracer/id6758136234"
+          onClick={() => trackAppStoreClick("hero")}
           className="inline-block px-8 py-3.5 bg-gold hover:bg-gold-dark text-brown font-bold rounded-full text-lg shadow-lg shadow-gold/25 transition-colors"
         >
           Download on the App Store
@@ -116,6 +118,7 @@ export default function Home() {
         </p>
         <a
           href="https://apps.apple.com/mt/app/stockracer/id6758136234"
+          onClick={() => trackAppStoreClick("cta")}
           className="inline-block px-8 py-3.5 bg-gold hover:bg-gold-dark text-brown font-bold rounded-full text-lg shadow-lg shadow-gold/25 transition-colors"
         >
           Get the App

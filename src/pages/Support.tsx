@@ -1,3 +1,5 @@
+import { trackSupportEmailClick } from "../lib/analytics";
+
 export default function Support() {
   return (
     <article className="max-w-3xl mx-auto px-6 py-16">
@@ -16,6 +18,7 @@ export default function Support() {
           </p>
           <a
             href="mailto:simon.harrysson@gmail.com"
+            onClick={() => trackSupportEmailClick("contact")}
             className="inline-block px-6 py-2.5 bg-gold hover:bg-gold-dark text-brown font-bold rounded-full transition-colors"
           >
             simon.harrysson@gmail.com
@@ -38,7 +41,7 @@ export default function Support() {
           </ol>
           <p className="text-brown-light">
             Alternatively, you can request account deletion by emailing{' '}
-            <a href="mailto:simon.harrysson@gmail.com" className="text-gold-dark font-medium hover:underline">
+            <a href="mailto:simon.harrysson@gmail.com" onClick={() => trackSupportEmailClick("deletion")} className="text-gold-dark font-medium hover:underline">
               simon.harrysson@gmail.com
             </a>{' '}
             with the subject line "Account Deletion Request" and the email address associated with your account.
@@ -71,7 +74,7 @@ export default function Support() {
               <h3 className="font-semibold text-brown mb-1">How do I report a bug?</h3>
               <p>
                 Email us at{' '}
-                <a href="mailto:simon.harrysson@gmail.com" className="text-gold-dark font-medium hover:underline">
+                <a href="mailto:simon.harrysson@gmail.com" onClick={() => trackSupportEmailClick("bug_report")} className="text-gold-dark font-medium hover:underline">
                   simon.harrysson@gmail.com
                 </a>{' '}
                 with a description of the issue and your device/OS version.

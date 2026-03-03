@@ -1,4 +1,15 @@
+import { useEffect } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
+import { trackPageView } from "../lib/analytics";
+
+const pageTitles: Record<string, string> = {
+  "/": "Home",
+  "/stocks": "Stock Prices",
+  "/insights": "Draft Insights",
+  "/privacy": "Privacy Policy",
+  "/terms": "Terms of Service",
+  "/support": "Support",
+};
 
 const navLinks = [
   { to: "/", label: "Home" },
@@ -11,6 +22,10 @@ const navLinks = [
 
 export default function Layout() {
   const { pathname } = useLocation();
+
+  useEffect(() => {
+    trackPageView(pathname, pageTitles[pathname] ?? pathname);
+  }, [pathname]);
 
   return (
     <div className="min-h-screen flex flex-col">

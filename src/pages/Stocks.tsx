@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
+import { trackStocksSearch, trackStocksSort } from "../lib/analytics";
 
 interface Symbol {
   symbol: string;
@@ -79,13 +80,21 @@ export default function Stocks() {
     fetchSymbols();
   }, []);
 
+  useEffect(() => {
+    if (!filter) return;
+    const timer = setTimeout(() => trackStocksSearch(filter), 800);
+    return () => clearTimeout(timer);
+  }, [filter]);
+
   function handleSort(field: SortField) {
+    const nextDir = sortField === field && sortDir === "asc" ? "desc" : "asc";
     if (sortField === field) {
       setSortDir((d) => (d === "asc" ? "desc" : "asc"));
     } else {
       setSortField(field);
       setSortDir("asc");
     }
+    trackStocksSort(field, nextDir);
   }
 
   const filtered = symbols.filter((s) => {
