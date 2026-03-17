@@ -1,19 +1,23 @@
 import PlatformStats from "../components/PlatformStats";
 import { trackAppStoreClick } from "../lib/analytics";
 
+
 const steps = [
   {
-    num: "1",
+    num: "01",
+    icon: "🏁",
     title: "Join a League",
     desc: "Create or join a league with friends, family, or coworkers.",
   },
   {
-    num: "2",
+    num: "02",
+    icon: "📋",
     title: "Draft Your Stocks",
     desc: "Take turns picking real stocks in a snake-style draft.",
   },
   {
-    num: "3",
+    num: "03",
+    icon: "📈",
     title: "Race to the Top",
     desc: "Track real market performance and compete for the best returns.",
   },
@@ -21,68 +25,127 @@ const steps = [
 
 const features = [
   {
+    icon: "⚡",
     title: "Real Market Data",
     desc: "Portfolios track actual stock market performance in real-time.",
   },
   {
+    icon: "🔄",
     title: "Snake Drafts",
     desc: "Fair, exciting drafts just like fantasy sports — pick order reverses each round.",
   },
   {
+    icon: "👥",
     title: "Leagues & Friends",
     desc: "Compete head-to-head with friends in private leagues.",
   },
   {
+    icon: "🛡️",
     title: "No Real Money",
     desc: "All the thrill of the market, none of the financial risk.",
   },
 ];
 
+
+const CHART_POINTS = "0,190 80,162 160,145 240,118 320,94 410,68 500,42 580,22 640,8";
+
+const AppStoreIcon = () => (
+  <svg className="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
+  </svg>
+);
+
 export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="max-w-4xl mx-auto px-6 pt-20 pb-16 text-center">
-        <span className="inline-block px-4 py-1.5 rounded-full bg-gold/20 text-sm font-semibold text-brown-light mb-6">
-          Fantasy Stock Market
-        </span>
-        <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight mb-6">
-          Draft Stocks.
-          <br />
-          Race Your Friends.
-        </h1>
-        <p className="text-lg sm:text-xl text-brown-muted max-w-2xl mx-auto mb-10">
-          StockRacer is the fantasy stock market drafting game. Build a
-          portfolio through a live draft, then compete to see who picks the
-          best-performing stocks.
-        </p>
-        <a
-          href="https://apps.apple.com/mt/app/stockracer/id6758136234"
-          onClick={() => trackAppStoreClick("hero")}
-          className="inline-block px-8 py-3.5 bg-gold hover:bg-gold-dark text-brown font-bold rounded-full text-lg shadow-lg shadow-gold/25 transition-colors"
+      <section className="relative max-w-5xl mx-auto px-6 pt-16 sm:pt-24 pb-20 text-center overflow-hidden">
+        {/* Decorative rising chart — very subtle */}
+        <div
+          className="absolute bottom-0 left-0 right-0 pointer-events-none select-none"
+          aria-hidden="true"
         >
-          Download on the App Store
-        </a>
+          <svg
+            viewBox="0 0 640 200"
+            className="w-full opacity-[0.06]"
+            preserveAspectRatio="none"
+          >
+            <defs>
+              <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#E8C86D" stopOpacity="1" />
+                <stop offset="100%" stopColor="#E8C86D" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            <polyline
+              points={CHART_POINTS}
+              fill="none"
+              stroke="#E8C86D"
+              strokeWidth="3"
+            />
+            <polygon
+              points={`${CHART_POINTS} 640,200 0,200`}
+              fill="url(#chartGrad)"
+            />
+          </svg>
+        </div>
+
+        <div className="relative z-10">
+          <span className="animate-fade-up inline-block px-4 py-1.5 rounded-full border border-gold/40 bg-gold/10 text-xs font-bold text-brown-light mb-8 tracking-widest uppercase">
+            Fantasy Stock Market Game
+          </span>
+
+          <h1 className="animate-fade-up-1 font-display text-5xl sm:text-7xl md:text-[5.5rem] font-bold tracking-tight leading-[0.92] mb-6 text-brown">
+            Draft Stocks.
+            <br />
+            Race Your{" "}
+            <em className="not-italic text-gold-dark italic">Friends.</em>
+          </h1>
+
+          <p className="animate-fade-up-2 text-base sm:text-lg text-brown-muted max-w-lg mx-auto mb-10 leading-relaxed">
+            StockRacer is the fantasy stock market drafting game. Build a
+            portfolio through a live draft, then compete to see who picks the
+            best-performing stocks.
+          </p>
+
+          <div className="animate-fade-up-3">
+            <a
+              href="https://apps.apple.com/mt/app/stockracer/id6758136234"
+              onClick={() => trackAppStoreClick("hero")}
+              className="inline-flex items-center gap-3 px-8 py-4 bg-brown hover:bg-brown-light text-cream font-bold rounded-full text-base sm:text-lg shadow-xl shadow-brown/25 transition-colors"
+            >
+              <AppStoreIcon />
+              Download on the App Store
+            </a>
+          </div>
+        </div>
       </section>
 
       <PlatformStats />
 
       {/* How It Works */}
-      <section className="max-w-4xl mx-auto px-6 py-16">
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-center mb-12">
-          How It Works
-        </h2>
-        <div className="grid sm:grid-cols-3 gap-6">
+      <section className="max-w-5xl mx-auto px-6 py-20">
+        <div className="text-center mb-14">
+          <p className="text-xs font-bold tracking-widest uppercase text-gold-dark mb-3">
+            Simple by design
+          </p>
+          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-brown">
+            How It Works
+          </h2>
+        </div>
+        <div className="grid sm:grid-cols-3 gap-5">
           {steps.map((step) => (
             <div
               key={step.num}
-              className="bg-white rounded-[18px] p-6 shadow-md shadow-brown/5 text-center"
+              className="relative bg-white rounded-2xl p-8 shadow-sm border border-brown/5 text-center hover:shadow-md hover:border-gold/20 transition-all duration-300"
             >
-              <div className="w-10 h-10 rounded-full bg-gold/20 text-brown font-extrabold text-lg flex items-center justify-center mx-auto mb-4">
+              {/* Ghost number watermark */}
+              <div className="absolute top-4 right-5 font-display font-black text-5xl text-brown/5 leading-none select-none pointer-events-none">
                 {step.num}
               </div>
-              <h3 className="font-bold text-lg mb-2">{step.title}</h3>
-              <p className="text-brown-muted text-sm">{step.desc}</p>
+              <div className="text-3xl mb-4">{step.icon}</div>
+              <div className="w-8 h-px bg-gold mx-auto mb-4" />
+              <h3 className="font-bold text-base mb-2 text-brown">{step.title}</h3>
+              <p className="text-brown-muted text-sm leading-relaxed">{step.desc}</p>
             </div>
           ))}
         </div>
@@ -90,18 +153,28 @@ export default function Home() {
 
       {/* Features */}
       <section className="bg-warm-gray">
-        <div className="max-w-4xl mx-auto px-6 py-16">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-center mb-12">
-            Why StockRacer?
-          </h2>
-          <div className="grid sm:grid-cols-2 gap-6">
+        <div className="max-w-5xl mx-auto px-6 py-20">
+          <div className="text-center mb-14">
+            <p className="text-xs font-bold tracking-widest uppercase text-gold-dark mb-3">
+              Built different
+            </p>
+            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-brown">
+              Why StockRacer?
+            </h2>
+          </div>
+          <div className="grid sm:grid-cols-2 gap-5">
             {features.map((f) => (
               <div
                 key={f.title}
-                className="bg-white rounded-[18px] p-6 shadow-md shadow-brown/5"
+                className="group bg-white rounded-2xl p-7 shadow-sm border border-brown/5 hover:shadow-md hover:border-gold/30 transition-all duration-300 flex items-start gap-4"
               >
-                <h3 className="font-bold text-lg mb-2">{f.title}</h3>
-                <p className="text-brown-muted text-sm">{f.desc}</p>
+                <div className="w-12 h-12 rounded-xl bg-gold/15 flex items-center justify-center text-2xl flex-shrink-0">
+                  {f.icon}
+                </div>
+                <div>
+                  <h3 className="font-bold text-base mb-1.5 text-brown">{f.title}</h3>
+                  <p className="text-brown-muted text-sm leading-relaxed">{f.desc}</p>
+                </div>
               </div>
             ))}
           </div>
@@ -109,20 +182,31 @@ export default function Home() {
       </section>
 
       {/* CTA */}
-      <section className="max-w-4xl mx-auto px-6 py-20 text-center">
-        <h2 className="text-2xl sm:text-3xl font-extrabold mb-4">
-          Ready to Race?
-        </h2>
-        <p className="text-brown-muted mb-8 max-w-lg mx-auto">
-          Download StockRacer and start your first draft today.
-        </p>
-        <a
-          href="https://apps.apple.com/mt/app/stockracer/id6758136234"
-          onClick={() => trackAppStoreClick("cta")}
-          className="inline-block px-8 py-3.5 bg-gold hover:bg-gold-dark text-brown font-bold rounded-full text-lg shadow-lg shadow-gold/25 transition-colors"
-        >
-          Get the App
-        </a>
+      <section className="relative bg-brown overflow-hidden">
+        {/* Ambient glow orbs */}
+        <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+          <div className="absolute -top-1/2 -right-1/4 w-[600px] h-[600px] rounded-full bg-gold/10 blur-[120px]" />
+          <div className="absolute -bottom-1/2 -left-1/4 w-[400px] h-[400px] rounded-full bg-gold/5 blur-[80px]" />
+        </div>
+        <div className="relative z-10 max-w-3xl mx-auto px-6 py-24 text-center">
+          <p className="text-gold text-xs font-bold tracking-widest uppercase mb-4">
+            Free to play
+          </p>
+          <h2 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-5 leading-tight">
+            Ready to Race?
+          </h2>
+          <p className="text-white/50 mb-10 max-w-sm mx-auto text-lg leading-relaxed">
+            Download StockRacer and start your first draft today.
+          </p>
+          <a
+            href="https://apps.apple.com/mt/app/stockracer/id6758136234"
+            onClick={() => trackAppStoreClick("cta")}
+            className="inline-flex items-center gap-3 px-8 py-4 bg-gold hover:bg-gold-dark text-brown font-bold rounded-full text-lg shadow-xl shadow-gold/20 transition-colors"
+          >
+            <AppStoreIcon />
+            Get the App — It's Free
+          </a>
+        </div>
       </section>
     </>
   );

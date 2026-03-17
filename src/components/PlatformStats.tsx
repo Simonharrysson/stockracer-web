@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { supabase } from "../lib/supabase";
 
 interface Stats {
@@ -44,6 +44,8 @@ const useAnimatedValue = (value: number, duration: number = 1500) => {
 
 export default function PlatformStats() {
   const [stats, setStats] = useState<Stats>({ games: 0, users: 0, stocks: 0, reactions: 0 });
+  const [visible, setVisible] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     async function fetchStats() {
@@ -72,8 +74,23 @@ export default function PlatformStats() {
     return () => clearInterval(interval);
   }, []);
 
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) { setVisible(true); observer.disconnect(); } },
+      { threshold: 0.15 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section className="bg-brown text-white py-16 sm:py-24 relative overflow-hidden">
+    <section
+      ref={sectionRef}
+      className="bg-brown text-white py-16 sm:py-24 relative overflow-hidden transition-all duration-1000 ease-out"
+      style={{ opacity: visible ? 1 : 0.06, transform: visible ? "translateY(0)" : "translateY(18px)" }}
+    >
       {/* Background decorative elements */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none opacity-10">
         <div className="absolute -top-[20%] -left-[10%] w-[60%] h-[60%] rounded-full bg-gold blur-[100px]" />

@@ -1,12 +1,21 @@
 export default function Privacy() {
   return (
     <article className="max-w-3xl mx-auto px-6 py-16">
-      <h1 className="text-3xl sm:text-4xl font-extrabold mb-2">Privacy Policy</h1>
-      <p className="text-brown-muted mb-10">Effective date: February 8, 2026</p>
+      {/* Page header — matches Home style */}
+      <div className="text-center mb-14">
+        <span className="inline-block px-4 py-1.5 rounded-full border border-gold/40 bg-gold/10 text-xs font-bold text-brown-light mb-6 tracking-widest uppercase">
+          Legal
+        </span>
+        <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-brown mb-3">
+          Privacy Policy
+        </h1>
+        <div className="w-10 h-px bg-gold mx-auto mb-4" />
+        <p className="text-brown-muted text-sm">Effective date: February 8, 2026</p>
+      </div>
 
-      <div className="space-y-8 text-brown-light leading-relaxed">
-        <section>
-          <h2 className="text-xl font-bold text-brown mb-3">1. Introduction</h2>
+      <div className="space-y-6 text-brown-light leading-relaxed">
+        <section className="bg-white rounded-2xl p-8 shadow-sm border border-brown/5">
+          <h2 className="font-display text-xl font-bold text-brown mb-3">1. Introduction</h2>
           <p>
             StockRacer ("we", "our", or "us") operates the StockRacer mobile application (the "App").
             This Privacy Policy explains how we collect, use, disclose, and safeguard your information
@@ -14,8 +23,8 @@ export default function Privacy() {
           </p>
         </section>
 
-        <section>
-          <h2 className="text-xl font-bold text-brown mb-3">2. Information We Collect</h2>
+        <section className="bg-white rounded-2xl p-8 shadow-sm border border-brown/5">
+          <h2 className="font-display text-xl font-bold text-brown mb-3">2. Information We Collect</h2>
           <h3 className="font-semibold text-brown mt-4 mb-2">Account Information</h3>
           <p>
             When you create an account, we collect your display name, email address, and authentication
@@ -34,9 +43,9 @@ export default function Privacy() {
           </p>
         </section>
 
-        <section>
-          <h2 className="text-xl font-bold text-brown mb-3">3. How We Use Your Information</h2>
-          <ul className="list-disc pl-6 space-y-2">
+        <section className="bg-white rounded-2xl p-8 shadow-sm border border-brown/5">
+          <h2 className="font-display text-xl font-bold text-brown mb-3">3. How We Use Your Information</h2>
+          <ul className="list-disc pl-6 space-y-2 mt-1">
             <li>To create and manage your account</li>
             <li>To facilitate leagues, drafts, and gameplay</li>
             <li>To display leaderboards and portfolio performance</li>
@@ -47,8 +56,8 @@ export default function Privacy() {
           </ul>
         </section>
 
-        <section>
-          <h2 className="text-xl font-bold text-brown mb-3">4. Data Sharing</h2>
+        <section className="bg-white rounded-2xl p-8 shadow-sm border border-brown/5">
+          <h2 className="font-display text-xl font-bold text-brown mb-3">4. Data Sharing</h2>
           <p>
             We do not sell your personal information. We may share your information in the following
             limited circumstances:
@@ -60,8 +69,8 @@ export default function Privacy() {
           </ul>
         </section>
 
-        <section>
-          <h2 className="text-xl font-bold text-brown mb-3">5. Data Retention</h2>
+        <section className="bg-white rounded-2xl p-8 shadow-sm border border-brown/5">
+          <h2 className="font-display text-xl font-bold text-brown mb-3">5. Data Retention</h2>
           <p>
             We retain your personal information for as long as your account is active or as needed to
             provide you with the App's services. If you request account deletion, we will delete your
@@ -69,8 +78,8 @@ export default function Privacy() {
           </p>
         </section>
 
-        <section>
-          <h2 className="text-xl font-bold text-brown mb-3">6. Data Security</h2>
+        <section className="bg-white rounded-2xl p-8 shadow-sm border border-brown/5">
+          <h2 className="font-display text-xl font-bold text-brown mb-3">6. Data Security</h2>
           <p>
             We implement industry-standard security measures to protect your information, including
             encryption in transit and at rest. However, no method of electronic transmission or storage
@@ -78,8 +87,8 @@ export default function Privacy() {
           </p>
         </section>
 
-        <section>
-          <h2 className="text-xl font-bold text-brown mb-3">7. Your Rights</h2>
+        <section className="bg-white rounded-2xl p-8 shadow-sm border border-brown/5">
+          <h2 className="font-display text-xl font-bold text-brown mb-3">7. Your Rights</h2>
           <p>Depending on your jurisdiction, you may have the right to:</p>
           <ul className="list-disc pl-6 space-y-2 mt-3">
             <li>Access the personal data we hold about you</li>
@@ -89,12 +98,13 @@ export default function Privacy() {
             <li>Data portability</li>
           </ul>
           <p className="mt-3">
-            To exercise any of these rights, please contact us via the <a href="/support" className="text-gold-dark font-medium hover:underline">Support page</a>.
+            To exercise any of these rights, please contact us via the{' '}
+            <a href="/support" className="text-gold-dark font-medium hover:underline">Support page</a>.
           </p>
         </section>
 
-        <section>
-          <h2 className="text-xl font-bold text-brown mb-3">8. Children's Privacy</h2>
+        <section className="bg-white rounded-2xl p-8 shadow-sm border border-brown/5">
+          <h2 className="font-display text-xl font-bold text-brown mb-3">8. Children's Privacy</h2>
           <p>
             StockRacer is not intended for children under the age of 13. We do not knowingly collect
             personal information from children under 13. If we discover that we have collected information
@@ -102,16 +112,16 @@ export default function Privacy() {
           </p>
         </section>
 
-        <section>
-          <h2 className="text-xl font-bold text-brown mb-3">9. Changes to This Policy</h2>
+        <section className="bg-white rounded-2xl p-8 shadow-sm border border-brown/5">
+          <h2 className="font-display text-xl font-bold text-brown mb-3">9. Changes to This Policy</h2>
           <p>
             We may update this Privacy Policy from time to time. We will notify you of any material
             changes by posting the new policy within the App and updating the effective date above.
           </p>
         </section>
 
-        <section>
-          <h2 className="text-xl font-bold text-brown mb-3">10. Contact Us</h2>
+        <section className="bg-white rounded-2xl p-8 shadow-sm border border-brown/5">
+          <h2 className="font-display text-xl font-bold text-brown mb-3">10. Contact Us</h2>
           <p>
             If you have questions about this Privacy Policy, please contact us at{' '}
             <a href="mailto:simon.harrysson@gmail.com" className="text-gold-dark font-medium hover:underline">
@@ -121,5 +131,5 @@ export default function Privacy() {
         </section>
       </div>
     </article>
-  )
+  );
 }

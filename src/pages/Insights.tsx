@@ -91,13 +91,14 @@ export default function Insights() {
 
   return (
     <section className="max-w-6xl mx-auto px-6 py-12">
-      <div className="text-center mb-10">
-        <span className="inline-block px-4 py-1.5 rounded-full bg-gold/20 text-sm font-semibold text-brown-light mb-4">
+      <div className="text-center mb-12">
+        <span className="inline-block px-4 py-1.5 rounded-full border border-gold/40 bg-gold/10 text-xs font-bold text-brown-light mb-6 tracking-widest uppercase">
           Draft Analytics
         </span>
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-3">
+        <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-brown mb-3">
           Draft Insights
         </h1>
+        <div className="w-10 h-px bg-gold mx-auto mb-4" />
         <p className="text-brown-muted max-w-xl mx-auto">
           See which stocks players are drafting most and who's topping the
           global rankings.
@@ -120,7 +121,7 @@ export default function Insights() {
         <div className="space-y-12">
           {/* Top Picks per Category */}
           <div>
-            <h2 className="text-xl font-bold mb-4">Top Picks per Category</h2>
+            <h2 className="font-display text-2xl font-bold text-brown mb-4">Top Picks per Category</h2>
             <div className="grid gap-4 sm:grid-cols-2">
               {categoryPicks.map(({ category, ranked }) => (
                 <div
@@ -178,7 +179,7 @@ export default function Insights() {
 
           {/* Global Rankings */}
           <div>
-            <h2 className="text-xl font-bold mb-4">Global Rankings</h2>
+            <h2 className="font-display text-2xl font-bold text-brown mb-4">Global Rankings</h2>
 
             <div className="space-y-2.5">
               {players.slice(0, 5).map((player, i) => (
