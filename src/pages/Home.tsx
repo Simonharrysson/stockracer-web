@@ -1,4 +1,5 @@
 import PlatformStats from "../components/PlatformStats";
+import { UserGrowthChart } from "../components/UserGrowthChart";
 import { trackAppStoreClick } from "../lib/analytics";
 
 
@@ -55,6 +56,12 @@ const AppStoreIcon = () => (
   </svg>
 );
 
+const PlayStoreIcon = () => (
+  <svg className="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M3.18 23.76c.37.2.8.22 1.2.06l12.15-7.02-2.64-2.64-10.71 9.6zm-1.14-20.4C2 3.6 2 3.86 2 4.14v15.72c0 .28 0 .54.04.78l10.02-10.02L2.04 3.36zM20.12 10.2l-2.56-1.48-3.06 3.06 3.06 3.06 2.58-1.5c.74-.42.74-1.62-.02-2.14zM4.38.18C3.98.02 3.55.04 3.18.24l10.72 10.72 2.64-2.64L4.38.18z" />
+  </svg>
+);
+
 export default function Home() {
   return (
     <>
@@ -107,7 +114,7 @@ export default function Home() {
             best-performing stocks.
           </p>
 
-          <div className="animate-fade-up-3">
+          <div className="animate-fade-up-3 flex flex-col sm:flex-row items-center justify-center gap-3">
             <a
               href="https://apps.apple.com/mt/app/stockracer/id6758136234"
               onClick={() => trackAppStoreClick("hero")}
@@ -116,11 +123,23 @@ export default function Home() {
               <AppStoreIcon />
               Download on the App Store
             </a>
+            <div className="relative inline-flex items-center gap-3 px-8 py-4 bg-brown/10 text-brown/35 font-bold rounded-full text-base sm:text-lg cursor-not-allowed select-none">
+              <PlayStoreIcon />
+              Get it on Google Play
+              <span className="absolute -top-2.5 -right-1 px-2 py-0.5 bg-gold text-brown text-[10px] font-bold rounded-full tracking-wide uppercase">
+                Soon
+              </span>
+            </div>
           </div>
         </div>
       </section>
 
       <PlatformStats />
+
+      {/* User Growth Chart */}
+      <section className="max-w-7xl mx-auto px-6 py-16">
+        <UserGrowthChart />
+      </section>
 
       {/* How It Works */}
       <section className="max-w-5xl mx-auto px-6 py-20">
@@ -198,14 +217,23 @@ export default function Home() {
           <p className="text-white/50 mb-10 max-w-sm mx-auto text-lg leading-relaxed">
             Download StockRacer and start your first draft today.
           </p>
-          <a
-            href="https://apps.apple.com/mt/app/stockracer/id6758136234"
-            onClick={() => trackAppStoreClick("cta")}
-            className="inline-flex items-center gap-3 px-8 py-4 bg-gold hover:bg-gold-dark text-brown font-bold rounded-full text-lg shadow-xl shadow-gold/20 transition-colors"
-          >
-            <AppStoreIcon />
-            Get the App — It's Free
-          </a>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <a
+              href="https://apps.apple.com/mt/app/stockracer/id6758136234"
+              onClick={() => trackAppStoreClick("cta")}
+              className="inline-flex items-center gap-3 px-8 py-4 bg-gold hover:bg-gold-dark text-brown font-bold rounded-full text-lg shadow-xl shadow-gold/20 transition-colors"
+            >
+              <AppStoreIcon />
+              Get the App — It's Free
+            </a>
+            <div className="relative inline-flex items-center gap-3 px-8 py-4 bg-white/10 text-white/30 font-bold rounded-full text-lg cursor-not-allowed select-none">
+              <PlayStoreIcon />
+              Google Play
+              <span className="absolute -top-2.5 -right-1 px-2 py-0.5 bg-gold text-brown text-[10px] font-bold rounded-full tracking-wide uppercase">
+                Soon
+              </span>
+            </div>
+          </div>
         </div>
       </section>
     </>
