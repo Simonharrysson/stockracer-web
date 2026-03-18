@@ -1,6 +1,6 @@
 import PlatformStats from "../components/PlatformStats";
 import { UserGrowthChart } from "../components/UserGrowthChart";
-import { trackAppStoreClick } from "../lib/analytics";
+import { trackAppStoreClick, trackPlayStoreClick } from "../lib/analytics";
 
 
 const steps = [
@@ -123,13 +123,14 @@ export default function Home() {
               <AppStoreIcon />
               Download on the App Store
             </a>
-            <div className="relative inline-flex items-center gap-3 px-8 py-4 bg-brown/10 text-brown/35 font-bold rounded-full text-base sm:text-lg cursor-not-allowed select-none">
+            <a
+              href="https://play.google.com/store/apps/details?id=com.simonharrysson.stockracer"
+              onClick={() => trackPlayStoreClick("hero")}
+              className="inline-flex items-center gap-3 px-8 py-4 bg-brown hover:bg-brown-light text-cream font-bold rounded-full text-base sm:text-lg shadow-xl shadow-brown/25 transition-colors"
+            >
               <PlayStoreIcon />
               Get it on Google Play
-              <span className="absolute -top-2.5 -right-1 px-2 py-0.5 bg-gold text-brown text-[10px] font-bold rounded-full tracking-wide uppercase">
-                Soon
-              </span>
-            </div>
+            </a>
           </div>
         </div>
       </section>
@@ -226,13 +227,14 @@ export default function Home() {
               <AppStoreIcon />
               Get the App — It's Free
             </a>
-            <div className="relative inline-flex items-center gap-3 px-8 py-4 bg-white/10 text-white/30 font-bold rounded-full text-lg cursor-not-allowed select-none">
+            <a
+              href="https://play.google.com/store/apps/details?id=com.simonharrysson.stockracer"
+              onClick={() => trackPlayStoreClick("cta")}
+              className="inline-flex items-center gap-3 px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-full text-lg transition-colors"
+            >
               <PlayStoreIcon />
               Google Play
-              <span className="absolute -top-2.5 -right-1 px-2 py-0.5 bg-gold text-brown text-[10px] font-bold rounded-full tracking-wide uppercase">
-                Soon
-              </span>
-            </div>
+            </a>
           </div>
         </div>
       </section>
