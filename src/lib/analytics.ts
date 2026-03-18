@@ -12,6 +12,13 @@ export function trackAppStoreClick(location: "hero" | "cta") {
   });
 }
 
+export function trackPlayStoreClick(location: "hero" | "cta") {
+  logEvent(analytics, "select_content", {
+    content_type: "play_store_link",
+    item_id: location,
+  });
+}
+
 export function trackStocksSearch(query: string) {
   logEvent(analytics, "search", { search_term: query });
 }
