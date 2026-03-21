@@ -1,5 +1,6 @@
 import PlatformStats from "../components/PlatformStats";
 import { UserGrowthChart } from "../components/UserGrowthChart";
+import { ScreenshotCarousel } from "../components/ScreenshotCarousel";
 import { trackAppStoreClick, trackPlayStoreClick } from "../lib/analytics";
 
 
@@ -170,6 +171,8 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      <ScreenshotCarousel />
 
       {/* Features */}
       <section className="bg-warm-gray">
