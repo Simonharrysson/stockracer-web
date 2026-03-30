@@ -31,11 +31,11 @@ export default function Support() {
                 soon as possible.
               </p>
               <a
-                href="mailto:simon.harrysson@gmail.com"
+                href="mailto:hello@stockracer.app"
                 onClick={() => trackSupportEmailClick("contact")}
                 className="inline-flex items-center gap-2 px-6 py-2.5 bg-brown hover:bg-brown-light text-cream font-bold rounded-full transition-colors text-sm"
               >
-                simon.harrysson@gmail.com
+                hello@stockracer.app
               </a>
             </div>
           </div>
@@ -62,8 +62,8 @@ export default function Support() {
               </ol>
               <p className="text-brown-light text-sm">
                 Alternatively, email{' '}
-                <a href="mailto:simon.harrysson@gmail.com" onClick={() => trackSupportEmailClick("deletion")} className="text-gold-dark font-medium hover:underline">
-                  simon.harrysson@gmail.com
+                <a href="mailto:hello@stockracer.app" onClick={() => trackSupportEmailClick("deletion")} className="text-gold-dark font-medium hover:underline">
+                  hello@stockracer.app
                 </a>{' '}
                 with the subject line "Account Deletion Request" and the email address associated with your account.
               </p>
@@ -105,8 +105,8 @@ export default function Support() {
               <h3 className="font-semibold text-brown mb-1.5">How do I report a bug?</h3>
               <p className="text-sm leading-relaxed">
                 Email us at{' '}
-                <a href="mailto:simon.harrysson@gmail.com" onClick={() => trackSupportEmailClick("bug_report")} className="text-gold-dark font-medium hover:underline">
-                  simon.harrysson@gmail.com
+                <a href="mailto:hello@stockracer.app" onClick={() => trackSupportEmailClick("bug_report")} className="text-gold-dark font-medium hover:underline">
+                  hello@stockracer.app
                 </a>{' '}
                 with a description of the issue and your device/OS version.
               </p>

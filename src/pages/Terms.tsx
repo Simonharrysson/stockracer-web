@@ -139,8 +139,8 @@ export default function Terms() {
           <h2 className="font-display text-xl font-bold text-brown mb-3">13. Contact</h2>
           <p>
             If you have questions about these Terms, please contact us at{' '}
-            <a href="mailto:simon.harrysson@gmail.com" className="text-gold-dark font-medium hover:underline">
-              simon.harrysson@gmail.com
+            <a href="mailto:hello@stockracer.app" className="text-gold-dark font-medium hover:underline">
+              hello@stockracer.app
             </a>.
           </p>
         </section>
