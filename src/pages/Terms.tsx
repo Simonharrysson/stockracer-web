@@ -1,6 +1,14 @@
+import SEO from "../components/SEO";
+
 export default function Terms() {
   return (
-    <article className="max-w-3xl mx-auto px-6 py-16">
+    <>
+      <SEO
+        title="Terms of Service | StockRacer"
+        description="Read the StockRacer Terms of Service. Understand the rules and guidelines for using the free fantasy stock market drafting game."
+        canonical="/terms"
+      />
+      <article className="max-w-3xl mx-auto px-6 py-16">
       {/* Page header — matches Home style */}
       <div className="text-center mb-14">
         <span className="inline-block px-4 py-1.5 rounded-full border border-gold/40 bg-gold/10 text-xs font-bold text-brown-light mb-6 tracking-widest uppercase">
@@ -146,5 +154,6 @@ export default function Terms() {
         </section>
       </div>
     </article>
+    </>
   );
 }

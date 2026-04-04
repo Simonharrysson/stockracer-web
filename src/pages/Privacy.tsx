@@ -1,6 +1,14 @@
+import SEO from "../components/SEO";
+
 export default function Privacy() {
   return (
-    <article className="max-w-3xl mx-auto px-6 py-16">
+    <>
+      <SEO
+        title="Privacy Policy | StockRacer"
+        description="Read the StockRacer Privacy Policy. Learn how we collect, use, and protect your personal data in the fantasy stock market game."
+        canonical="/privacy"
+      />
+      <article className="max-w-3xl mx-auto px-6 py-16">
       {/* Page header — matches Home style */}
       <div className="text-center mb-14">
         <span className="inline-block px-4 py-1.5 rounded-full border border-gold/40 bg-gold/10 text-xs font-bold text-brown-light mb-6 tracking-widest uppercase">
@@ -131,5 +139,6 @@ export default function Privacy() {
         </section>
       </div>
     </article>
+    </>
   );
 }

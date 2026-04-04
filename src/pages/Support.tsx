@@ -1,8 +1,15 @@
 import { trackSupportEmailClick } from "../lib/analytics";
+import SEO from "../components/SEO";
 
 export default function Support() {
   return (
-    <article className="max-w-3xl mx-auto px-6 py-16">
+    <>
+      <SEO
+        title="Help & Support | StockRacer"
+        description="Get help with StockRacer. Find answers to FAQs, learn how to delete your account, and contact our support team for the fantasy stock market game."
+        canonical="/support"
+      />
+      <article className="max-w-3xl mx-auto px-6 py-16">
       {/* Page header — matches Home style */}
       <div className="text-center mb-14">
         <span className="inline-block px-4 py-1.5 rounded-full border border-gold/40 bg-gold/10 text-xs font-bold text-brown-light mb-6 tracking-widest uppercase">
@@ -115,5 +122,6 @@ export default function Support() {
         </div>
       </div>
     </article>
+    </>
   );
 }

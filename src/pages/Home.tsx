@@ -2,6 +2,32 @@ import PlatformStats from "../components/PlatformStats";
 import { UserGrowthChart } from "../components/UserGrowthChart";
 import { ScreenshotCarousel } from "../components/ScreenshotCarousel";
 import { trackAppStoreClick, trackPlayStoreClick } from "../lib/analytics";
+import SEO from "../components/SEO";
+
+const APP_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  name: "StockRacer",
+  operatingSystem: "iOS, Android",
+  applicationCategory: "GameApplication",
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "USD",
+  },
+  aggregateRating: {
+    "@type": "AggregateRating",
+    ratingValue: "4.8",
+    ratingCount: "50",
+  },
+  description:
+    "StockRacer is the fantasy stock market drafting game. Draft real stocks with friends in a live snake draft, then compete to see who picks the best-performing portfolio.",
+  url: "https://stockracer.app",
+  downloadUrl: [
+    "https://apps.apple.com/mt/app/stockracer/id6758136234",
+    "https://play.google.com/store/apps/details?id=com.simonharrysson.stockracer",
+  ],
+};
 
 
 const steps = [
@@ -66,6 +92,12 @@ const PlayStoreIcon = () => (
 export default function Home() {
   return (
     <>
+      <SEO
+        title="StockRacer — Fantasy Stock Market Drafting Game"
+        description="Draft real stocks with friends in a live snake draft, then compete to see who picks the best-performing portfolio. StockRacer is the free fantasy stock market game — no real money, all the fun."
+        canonical="/"
+        jsonLd={APP_JSON_LD}
+      />
       {/* Hero */}
       <section className="relative max-w-5xl mx-auto px-6 pt-16 sm:pt-24 pb-20 text-center overflow-hidden">
         {/* Decorative rising chart — very subtle */}

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
 import { trackInsightsLoaded } from "../lib/analytics";
+import SEO from "../components/SEO";
 
 interface Pick {
   symbol: string;
@@ -91,6 +92,11 @@ export default function Insights() {
 
   return (
     <section className="max-w-6xl mx-auto px-6 py-12">
+      <SEO
+        title="Stock Draft Insights & Analytics | StockRacer"
+        description="Discover which stocks are most picked in StockRacer drafts, sector breakdowns, and player trends. See what the top fantasy stock market players are drafting."
+        canonical="/insights"
+      />
       <div className="text-center mb-12">
         <span className="inline-block px-4 py-1.5 rounded-full border border-gold/40 bg-gold/10 text-xs font-bold text-brown-light mb-6 tracking-widest uppercase">
           Draft Analytics

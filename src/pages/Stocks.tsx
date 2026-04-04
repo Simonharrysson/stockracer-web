@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
 import { trackStocksSearch, trackStocksSort } from "../lib/analytics";
+import SEO from "../components/SEO";
 
 interface Symbol {
   symbol: string;
@@ -124,6 +125,11 @@ export default function Stocks() {
 
   return (
     <section className="max-w-6xl mx-auto px-6 py-12">
+      <SEO
+        title="Live Stock Prices & Market Data | StockRacer"
+        description="Browse real-time stock prices and daily market changes for every stock available to draft in StockRacer — the free fantasy stock market game."
+        canonical="/stocks"
+      />
       <div className="text-center mb-12">
         <span className="inline-block px-4 py-1.5 rounded-full border border-gold/40 bg-gold/10 text-xs font-bold text-brown-light mb-6 tracking-widest uppercase">
           Live Market Data
